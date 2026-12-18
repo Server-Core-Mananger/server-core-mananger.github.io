@@ -1,13 +1,13 @@
 ---
 title: v2.5 发布说明
 published: 2026-11-28
-description: "项目迁到组织 Server-Core-Mananger：主项目换仓库、官网换域名、四个子项目独立成仓，安装与自更新地址全部切换。"
+description: "项目迁到组织 Server-Core-Mananger：主项目换仓库、官网换域名、三个子项目独立成仓，安装与自更新地址全部切换。"
 tags: ["发布", "更新日志"]
 category: "更新日志"
 draft: false
 ---
 
-这一版没有加功能，只做了一件事：**搬家**。项目从个人账号迁到组织 **Server-Core-Mananger**，官网换域名，安装与自更新地址全部切到新仓库，四个子项目各自独立。
+这一版没有加功能，只做了一件事：**搬家**。项目从个人账号迁到组织 **Server-Core-Mananger**，官网换域名，安装与自更新地址全部切到新仓库，三个子项目各自独立。
 
 > 兼容性结论不变：只有 **Windows Server 2022 Core** 做过完整实测，**2019 以下版本未经真机验证**。
 
@@ -20,7 +20,6 @@ draft: false
 | `scterm` | 终端多路复用 |
 | `Textm` | 文本 / Word / Excel 编辑器 |
 | `TuiMonitor` | 进程与资源监控 |
-| `craftdock` | Minecraft 服务器管理器 |
 
 旧仓库地址由 GitHub 自动跳转到新仓库，Release、tag、issue 都没有丢。官网已迁到 <https://server-core-mananger.github.io/>，原项目站地址随之停用。
 
@@ -35,10 +34,6 @@ irm https://raw.githubusercontent.com/Server-Core-Mananger/Server-core-manager/m
 ```
 
 默认安装 `v2.5`。发布包旁的 `ServerCoreManager.zip.sha256` 会被自动校验，哈希不符会中止且不解压。
-
-## craftdock
-
-独立建仓的同时，包名从 `mcsmanager-daemon` / `mcsmanager-common` 改为 `craftdock-daemon` / `craftdock-common`，作者与版权统一为 mmm、OrangeArc655743、OrangeArtc0915，协议仍为 Apache-2.0。构建已重新验证通过。
 
 ## 其他
 

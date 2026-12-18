@@ -47,25 +47,6 @@ export const projectsData: Project[] = [
 		tags: ["Windows Server", "Server Core", "开源", "GPL-3.0"],
 	},
 	{
-		id: "craftdock",
-		title: "CraftDock",
-		description:
-			"终端里的 Minecraft 服务端管理器：实例启停、镜像下载、模组/插件一键安装、Java 运行时、备份与内网穿透，全部在 cmd / PowerShell 中完成，单文件 exe 开箱即用。",
-		image: "",
-		category: "scm",
-		techStack: ["Node.js", "TypeScript", "blessed", "Node.js SEA"],
-		status: "completed",
-		sourceCode:
-			"https://github.com/Server-Core-Mananger/craftdock",
-		downloadUrl:
-			"https://github.com/Server-Core-Mananger/Server-core-manager/releases/tag/craftdock-v2.0.0",
-		internalPage: "/projects/craftdock/",
-		startDate: "2026-10-01",
-		endDate: "2026-10-25",
-		featured: false,
-		tags: ["Minecraft", "TUI", "Windows Server Core", "GPL-3.0"],
-	},
-	{
 		id: "scterm",
 		title: "scterm",
 		description:

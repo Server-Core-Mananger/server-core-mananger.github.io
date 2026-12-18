@@ -109,7 +109,7 @@ export const timelineData: TimelineItem[] = [
 			"数据库：官方 zip + initdb / initialize + 服务注册，全程不跑安装器",
 			"商店：24 条精选、卡片墙、兼容性筛选、安装前预检与详情弹窗",
 			"系统管理：更新 / 网络 / 账户 / 服务 / 防火墙 / 存储 / 计划任务 / 角色工具 / 通知",
-			"SCM附属：scterm / scm-top / CraftDock 三套工具，GitHub / Gitee 双线路发行包",
+			"SCM附属：scterm / scm-top 两套工具，GitHub / Gitee 双线路发行包",
 			"AI 辅助并入应用商店；关于页新增官网入口",
 		],
 		links: [

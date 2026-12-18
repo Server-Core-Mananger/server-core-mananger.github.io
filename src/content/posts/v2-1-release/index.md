@@ -45,7 +45,7 @@ Server Core 上没有容器可用，所以没有照搬「拉镜像」那套，�
 
 ## 页面调整
 
-- 「程序档案」改名 **兼容档案**；新增 **SCM附属** 页：管理 scterm / scm-top / CraftDock 三套附属工具，GitHub / Gitee 双线路下载发行包
+- 「程序档案」改名 **兼容档案**；新增 **SCM附属** 页：管理 scterm / scm-top 两套附属工具，GitHub / Gitee 双线路下载发行包
 - 「关于」页加了可点击的**官网**：<https://server-core-mananger.github.io/>
 - 内置 TUI 监控（`scm-top`）抽了一份独立版，可以脱离主程序单独运行
 
