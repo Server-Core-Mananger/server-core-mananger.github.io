@@ -47,6 +47,20 @@ export const projectsData: Project[] = [
 		tags: ["Windows Server", "Server Core", "开源", "GPL-3.0"],
 	},
 	{
+		id: "scm-panel",
+		title: "ScmPanel",
+		description:
+			"独立的 Windows Server Core 运维网页面板：Pode + PowerShell 后端、React 19 + Meta Astryx 前端，提供概览、1 秒实时性能曲线、服务、进程、事件、文件、网络、防火墙、存储、更新、注册表与 PowerShell 控制台等 17 个页面，浏览器即可远程管理，可单独部署。",
+		image: "",
+		category: "scm",
+		techStack: ["PowerShell 5.1", "Pode", "React", "Astryx", "Web"],
+		status: "completed",
+		sourceCode: "https://github.com/Server-Core-Mananger/ScmPanel",
+		startDate: "2026-12-19",
+		featured: false,
+		tags: ["Windows Server Core", "Web 面板", "运维", "开源", "GPL-3.0"],
+	},
+	{
 		id: "scterm",
 		title: "scterm",
 		description:
