@@ -56,6 +56,7 @@ export const projectsData: Project[] = [
 		techStack: ["PowerShell 5.1", "Pode", "React", "Astryx", "Web"],
 		status: "completed",
 		sourceCode: "https://github.com/Server-Core-Mananger/ScmPanel",
+		internalPage: "/projects/scm-panel/",
 		startDate: "2026-12-19",
 		featured: false,
 		tags: ["Windows Server Core", "Web 面板", "运维", "开源", "GPL-3.0"],
