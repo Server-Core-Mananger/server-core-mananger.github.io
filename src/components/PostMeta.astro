@@ -109,6 +109,7 @@ const {
                         </a>
                     </>
                 ))}
+                {!(tags && tags.length > 0) && <div class="transition text-50 text-sm font-medium">{i18n(I18nKey.noTags)}</div>}
             </div>
         </div>
     )}

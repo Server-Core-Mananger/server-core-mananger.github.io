@@ -85,7 +85,9 @@ const shortcuts = [
     <div class="card-base z-10 px-9 py-6 relative w-full">
       <!-- 页面标题 -->
       <div class="flex flex-col items-start justify-center mb-8">
-        <h1 class="text-4xl font-bold text-black/90 dark:text-white/90 mb-2 relative">
+        <h1 class="text-4xl font-bold text-black/90 dark:text-white/90 mb-2 relative
+                  before:w-1 before:h-8 before:rounded-md before:bg-[var(--primary)]
+                  before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4">
           scm-top
         </h1>
         <p class="text-lg text-black/60 dark:text-white/60">
@@ -97,6 +99,9 @@ const shortcuts = [
               {tech}
             </span>
           ))}
+          <span class="px-2 py-1 text-xs bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 rounded-full">
+            已完成
+          </span>
         </div>
         <div class="flex flex-wrap gap-2 mt-6">
           <a href={downloadUrl} target="_blank" rel="noopener noreferrer" class="btn-gradient btn-gradient-primary btn-gradient-lg">
@@ -120,7 +125,9 @@ const shortcuts = [
 
       <!-- 项目简介 -->
       <div class="mb-10">
-        <h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative">
+        <h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
+                  before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
+                  before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4">
           这是什么
         </h2>
         <div class="text-black/70 dark:text-white/70 leading-relaxed space-y-3">
@@ -139,7 +146,9 @@ const shortcuts = [
 
       <!-- 功能 -->
       <div class="mb-10">
-        <h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative">
+        <h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
+                  before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
+                  before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4">
           主要功能
         </h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -165,7 +174,9 @@ const shortcuts = [
 
       <!-- 快速开始 -->
       <div class="mb-10">
-        <h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative">
+        <h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
+                  before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
+                  before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4">
           快速开始
         </h2>
         <ol class="space-y-3">
@@ -191,7 +202,9 @@ const shortcuts = [
 
       <!-- 按键 -->
       <div class="mb-10">
-        <h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative">
+        <h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
+                  before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
+                  before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4">
           按键与参数
         </h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -208,7 +221,9 @@ const shortcuts = [
 
       <!-- 系统要求 -->
       <div class="mb-10">
-        <h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative">
+        <h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
+                  before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
+                  before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4">
           系统要求
         </h2>
         <ul class="list-disc pl-5 space-y-2 text-black/70 dark:text-white/70 leading-relaxed">
@@ -221,7 +236,9 @@ const shortcuts = [
 
       <!-- 相关链接 -->
       <div class="pt-8 border-t border-black/10 dark:border-white/10">
-        <h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative">
+        <h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
+                  before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
+                  before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4">
           相关链接
         </h2>
         <div class="flex flex-wrap gap-2">

@@ -108,7 +108,9 @@ let animated = false;
     <div class="card-base z-10 px-9 py-6 relative w-full">
       <!-- 页面标题 -->
       <div class="flex flex-col items-start justify-center mb-8">
-        <h1 class="text-4xl font-bold text-black/90 dark:text-white/90 mb-2 relative">
+        <h1 class="text-4xl font-bold text-black/90 dark:text-white/90 mb-2 relative
+                  before:w-1 before:h-8 before:rounded-md before:bg-[var(--primary)]
+                  before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4">
           {i18n(I18nKey.skills)}
         </h1>
         <p class="text-lg text-black/60 dark:text-white/60">
@@ -122,7 +124,9 @@ let animated = false;
       <!-- 专业技能 -->
       {advancedSkills.length > 0 && (
         <div class="mb-8">
-          <h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative">
+          <h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
+                    before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
+                    before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4">
             {i18n(I18nKey.skillsAdvancedTitle)}
           </h2>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -145,6 +149,12 @@ let animated = false;
                       <h3 class="text-xl font-semibold text-black/90 dark:text-white/90">
                         {skill.name}
                       </h3>
+                      <span class={`px-2 py-1 text-xs rounded-full ${getLevelColor(skill.level)}`}>
+                        {i18n(skill.level === 'expert' ? I18nKey.skillsExpert :
+                              skill.level === 'advanced' ? I18nKey.skillsAdvanced :
+                              skill.level === 'intermediate' ? I18nKey.skillsIntermediate :
+                              I18nKey.skillsBeginner)}
+                      </span>
                     </div>
                     <p class="text-black/60 dark:text-white/60 mb-3 text-sm">
                       {skill.description}
@@ -189,7 +199,9 @@ let animated = false;
           
           return (
             <div>
-              <h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative">
+              <h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
+                        before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
+                        before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4">
                 {getCategoryText(category)}
                 <span class="text-lg font-normal text-black/60 dark:text-white/60 ml-2">
                   ({categorySkills.length})
@@ -215,6 +227,12 @@ let animated = false;
                           <h3 class="text-lg font-semibold text-black/90 dark:text-white/90 truncate">
                             {skill.name}
                           </h3>
+                          <span class={`px-2 py-1 text-xs rounded-full shrink-0 ml-2 ${getLevelColor(skill.level)}`}>
+                            {i18n(skill.level === 'expert' ? I18nKey.skillsExpert :
+                                  skill.level === 'advanced' ? I18nKey.skillsAdvanced :
+                                  skill.level === 'intermediate' ? I18nKey.skillsIntermediate :
+                                  I18nKey.skillsBeginner)}
+                          </span>
                         </div>
                         <p class="text-black/60 dark:text-white/60 mb-2 text-sm line-clamp-2">
                           {skill.description}

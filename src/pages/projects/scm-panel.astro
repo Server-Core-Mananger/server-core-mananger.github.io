@@ -9,6 +9,8 @@ const description =
 
 const repoUrl = "https://github.com/Server-Core-Mananger/ScmPanel";
 const zipUrl = "https://github.com/Server-Core-Mananger/ScmPanel/archive/refs/heads/main.zip";
+const issuesUrl = "https://github.com/Server-Core-Mananger/ScmPanel/issues";
+const readmeUrl = "https://github.com/Server-Core-Mananger/ScmPanel#readme";
 
 const techStack = [
 	"PowerShell 5.1",
@@ -19,10 +21,10 @@ const techStack = [
 ];
 
 const stats = [
-	{ value: "17", label: "管理页面", desc: "" },
-	{ value: "1s", label: "实时刷新", desc: "" },
+	{ value: "17", label: "管理页面", desc: "覆盖日常运维全场景" },
+	{ value: "1s", label: "实时刷新", desc: "指标 / 曲线 / 快照" },
 	{ value: "0", label: "额外运行时", desc: "不需要 Node / IIS / Java" },
-	{ value: "2", label: "深浅色主题", desc: "" },
+	{ value: "2", label: "深浅色主题", desc: "UI Moments 拉绳灯切换" },
 ];
 
 const features = [
@@ -68,6 +70,29 @@ const features = [
 	},
 ];
 
+const pageGroups = [
+	{
+		name: "实时监控",
+		pages: ["概览", "性能"],
+	},
+	{
+		name: "系统运维",
+		pages: ["进程", "服务", "事件", "计划任务"],
+	},
+	{
+		name: "文件与网络",
+		pages: ["文件", "网络", "防火墙", "存储"],
+	},
+	{
+		name: "账户与安全",
+		pages: ["用户和组", "证书", "注册表", "角色与功能"],
+	},
+	{
+		name: "软件与终端",
+		pages: ["更新", "已装应用", "PowerShell"],
+	},
+];
+
 const steps = [
 	{
 		name: "获取源码",
@@ -108,7 +133,9 @@ const shortcuts = [
 		<div class="card-base z-10 px-9 py-6 relative w-full">
 			<!-- 页面标题 -->
 			<div class="flex flex-col items-start justify-center mb-8">
-				<h1 class="text-4xl font-bold text-black/90 dark:text-white/90 mb-2 relative">
+				<h1 class="text-4xl font-bold text-black/90 dark:text-white/90 mb-2 relative
+					before:w-1 before:h-8 before:rounded-md before:bg-[var(--primary)]
+					before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4">
 					ScmPanel
 				</h1>
 				<p class="text-lg text-black/60 dark:text-white/60">
@@ -120,6 +147,9 @@ const shortcuts = [
 							{tech}
 						</span>
 					))}
+					<span class="px-2 py-1 text-xs bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400 rounded-full">
+						已完成
+					</span>
 				</div>
 				<div class="flex flex-wrap gap-2 mt-6">
 					<a href={zipUrl} target="_blank" rel="noopener noreferrer" class="btn-gradient btn-gradient-primary btn-gradient-lg">
@@ -143,14 +173,16 @@ const shortcuts = [
 					<div class="rounded-lg border border-black/10 dark:border-white/10 p-5 bg-white/60 dark:bg-white/5">
 						<div class="text-3xl font-bold text-[var(--primary)] leading-none">{stat.value}</div>
 						<div class="text-base font-semibold text-black/85 dark:text-white/85 mt-2">{stat.label}</div>
-						{stat.desc && <div class="text-xs text-black/50 dark:text-white/55 mt-1">{stat.desc}</div>}
+						<div class="text-xs text-black/50 dark:text-white/55 mt-1">{stat.desc}</div>
 					</div>
 				))}
 			</div>
 
 			<!-- 项目简介 -->
 			<div class="mb-10">
-				<h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative">
+				<h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
+					before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
+					before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4">
 					这是什么
 				</h2>
 				<div class="text-black/70 dark:text-white/70 leading-relaxed space-y-3">
@@ -160,15 +192,18 @@ const shortcuts = [
 						跑在浏览器里就能完成大部分服务器日常运维，无需安装客户端或打开远程桌面。
 					</p>
 					<p>
-						不依赖 Node、IIS 或 Java 运行时，首次启动自动准备 Pode 依赖；
-						前端构建产物已随仓库提供，克隆后双击启动脚本即可使用。
+						它针对 Server Core 场景做了取舍：不依赖 Node、IIS 或 Java 运行时，首次启动自动准备 Pode 依赖；
+						前端构建产物已经随仓库提供，克隆下来双击启动脚本即可使用。实时指标不走缓存、页面自动轮询，
+						整体体验接近本地桌面程序。
 					</p>
 				</div>
 			</div>
 
 			<!-- 主要功能 -->
 			<div class="mb-10">
-				<h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative">
+				<h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
+					before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
+					before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4">
 					主要功能
 				</h2>
 				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -192,9 +227,34 @@ const shortcuts = [
 				</div>
 			</div>
 
+			<!-- 页面清单 -->
+			<div class="mb-10">
+				<h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
+					before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
+					before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4">
+					页面清单
+				</h2>
+				<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+					{pageGroups.map((group) => (
+						<div class="rounded-lg border border-black/10 dark:border-white/10 p-5">
+							<h3 class="text-base font-semibold text-black/85 dark:text-white/85 mb-3">{group.name}</h3>
+							<div class="flex flex-wrap gap-2">
+								{group.pages.map((page) => (
+									<span class="px-2 py-1 text-xs rounded bg-black/5 dark:bg-white/10 text-black/70 dark:text-white/75">
+										{page}
+									</span>
+								))}
+							</div>
+						</div>
+					))}
+				</div>
+			</div>
+
 			<!-- 快速开始 -->
 			<div class="mb-10">
-				<h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative">
+				<h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
+					before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
+					before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4">
 					快速开始
 				</h2>
 				<ol class="space-y-3">
@@ -220,7 +280,9 @@ const shortcuts = [
 
 			<!-- 命令参数 -->
 			<div class="mb-10">
-				<h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative">
+				<h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
+					before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
+					before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4">
 					入口与常用参数
 				</h2>
 				<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -237,12 +299,45 @@ const shortcuts = [
 
 			<!-- 系统要求 -->
 			<div class="mb-10">
-				<h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative">
+				<h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
+					before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
+					before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4">
 					系统要求与安全提示
 				</h2>
 				<ul class="list-disc pl-5 space-y-2 text-black/70 dark:text-white/70 leading-relaxed">
 					{requirements.map((item) => <li>{item}</li>)}
 				</ul>
+			</div>
+
+			<!-- 相关链接 -->
+			<div class="pt-8 border-t border-black/10 dark:border-white/10">
+				<h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
+					before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
+					before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4">
+					相关链接
+				</h2>
+				<div class="flex flex-wrap gap-2">
+					<a href={repoUrl} target="_blank" rel="noopener noreferrer" class="btn-gradient btn-github btn-gradient-md">
+						<iconify-icon icon="mdi:github" width="18" height="18"></iconify-icon>
+						GitHub 仓库
+					</a>
+					<a href={readmeUrl} target="_blank" rel="noopener noreferrer" class="btn-gradient btn-gradient-primary btn-gradient-md">
+						<iconify-icon icon="material-symbols:menu-book" width="18" height="18"></iconify-icon>
+						使用说明 README
+					</a>
+					<a href={zipUrl} target="_blank" rel="noopener noreferrer" class="btn-gradient btn-gradient-primary btn-gradient-md">
+						<iconify-icon icon="material-symbols:download" width="18" height="18"></iconify-icon>
+						下载源码 ZIP
+					</a>
+					<a href={issuesUrl} target="_blank" rel="noopener noreferrer" class="btn-gradient btn-github btn-gradient-md">
+						<iconify-icon icon="material-symbols:bug-report" width="18" height="18"></iconify-icon>
+						问题反馈
+					</a>
+				</div>
+				<p class="mt-4 text-sm text-black/50 dark:text-white/50">
+					ScmPanel 与 Server Core Manager 主程序解耦维护，源码、Issue 与更新都在独立仓库；
+					需要页面内运行所需依赖时只需保持首次启动联网即可。
+				</p>
 			</div>
 		</div>
 	</div>
