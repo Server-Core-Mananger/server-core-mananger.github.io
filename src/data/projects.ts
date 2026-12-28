@@ -26,7 +26,7 @@ export const projectsData: Project[] = [
 		id: "server-core-manager",
 		title: "Server Core Manager",
 		description:
-			"让带图形界面的程序在 Windows Server Core 上真正跑起来。补齐官方图形组件、装常用工具与语言运行时、部署数据库、添加程序并排障，全部一键完成，工具自己也是图形界面。27 个页面、151 个功能动作、21 个系统工具入口。",
+			"在 Windows Server Core 上补齐图形组件、装工具与运行时、部署数据库，并管理程序与排障。",
 		image: "",
 		category: "scm",
 		techStack: [
@@ -50,7 +50,7 @@ export const projectsData: Project[] = [
 		id: "scm-panel",
 		title: "ScmPanel",
 		description:
-			"独立的 Windows Server Core 运维网页面板：Pode + PowerShell 后端、React 19 + Meta Astryx 前端，提供概览、1 秒实时性能曲线、服务、进程、事件、文件、网络、防火墙、存储、更新、注册表与 PowerShell 控制台等 17 个页面，浏览器即可远程管理，可单独部署。",
+			"独立的 Server Core 运维网页面板：17 个页面，含 1 秒实时性能曲线、服务、进程、文件、防火墙与 PowerShell 控制台。",
 		image: "",
 		category: "scm",
 		techStack: ["PowerShell 5.1", "Pode", "React", "Astryx", "Web"],
@@ -65,7 +65,7 @@ export const projectsData: Project[] = [
 		id: "scterm",
 		title: "scterm",
 		description:
-			"为 Windows Server Core 打造的终端多路复用工具：在原生 conhost 上实现标签页、窗格分屏、布局模板与会话恢复，内置 64 套配色、回看搜索、Quake 热键、标记模式与矩形选择；零第三方依赖、单文件 exe，默认直接托管 PowerShell（缺失时回退 Windows PowerShell 5.1），也可切回自研 cmd 风格 shell。",
+			"Server Core 终端多路复用工具：标签页、分屏、64 套配色与回看搜索，零依赖单文件。",
 		image: "",
 		category: "scm",
 		techStack: ["Rust", "Win32 API", "ConPTY", "VT", "PowerShell"],
@@ -83,7 +83,7 @@ export const projectsData: Project[] = [
 		id: "scm-top",
 		title: "scm-top",
 		description:
-			"零依赖的终端监控：只用系统自带的 Get-Counter 与 CIM，显示每核心 CPU、内存、磁盘与占内存最多的进程，离线可用；一个 PowerShell 脚本加一个启动器，复制到 Server Core 上双击即可。",
+			"零依赖的终端监控：每核心 CPU、内存、磁盘与高占用进程，纯 PowerShell 脚本离线可用。",
 		image: "",
 		category: "scm",
 		techStack: ["PowerShell 5.1", "Get-Counter", "CIM"],
@@ -102,7 +102,7 @@ export const projectsData: Project[] = [
 		id: "textm",
 		title: "Textm",
 		description:
-			"Windows Server Core 可用的终端 / 图形双模式编辑器：单文件 exe，打开即编辑、可选审阅模式、文件浏览器与选择器、多光标、26 种语言高亮、工程搜索、Word / Excel、LSP、调试、插件与远程开发，除插件引擎外不引入第三方依赖。",
+			"Server Core 可用的终端/图形双模式编辑器：单文件 exe，支持多光标、工程搜索、Word/Excel、LSP 与插件。",
 		image: "",
 		category: "scm",
 		techStack: ["Rust", "Win32 API", "LSP", "DAP", "Boa JS"],

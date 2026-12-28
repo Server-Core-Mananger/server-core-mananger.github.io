@@ -8,10 +8,16 @@ const { page } = Astro.props;
 
 let delay = 0;
 const interval = 50;
+const defaultLayout = siteConfig.postListLayout.defaultMode === "grid" ? "grid" : "list";
 ---
 <div 
   id="post-list-container"
-  class="transition flex flex-col rounded-[var(--radius-large)] bg-[var(--card-bg)] py-0 md:py-0 md:bg-transparent gap-2 md:gap-4 mb-4 list-mode md:list-mode"
+  class:list={[
+    "transition rounded-[var(--radius-large)] bg-[var(--card-bg)] py-0 md:py-0 md:bg-transparent mb-4",
+    defaultLayout === "grid"
+      ? "grid grid-cols-1 md:grid-cols-2 gap-2 md:gap-6 grid-mode"
+      : "flex flex-col gap-2 md:gap-4 list-mode",
+  ]}
   data-default-layout={siteConfig.postListLayout.defaultMode}
 >
     {page.data.map((entry: CollectionEntry<"posts">) => (

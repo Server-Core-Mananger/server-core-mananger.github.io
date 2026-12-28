@@ -3,7 +3,6 @@ import { siteConfig } from "../config";
 import { getCollection } from "astro:content";
 import { UNCATEGORIZED } from "../constants/constants";
 import {
-	getAllTechStack,
 	getFeaturedProjects,
 	getProjectsByCategory,
 	projectsData,
@@ -31,7 +30,6 @@ loadIconify().catch((error) => {
 
 // 获取项目统计信息
 const featuredProjects = getFeaturedProjects();
-const allTechStack = getAllTechStack();
 
 // 获取所有分类（只统计会出现在分类列表里的项目）
 const categories = [
@@ -83,9 +81,7 @@ const projectHref = (project: (typeof projectsData)[number]) => {
     <div class="card-base z-10 px-9 py-6 relative w-full">
       <!-- 页面标题 -->
       <div class="flex flex-col items-start justify-center mb-8">
-        <h1 class="text-4xl font-bold text-black/90 dark:text-white/90 mb-2 relative
-                  before:w-1 before:h-8 before:rounded-md before:bg-[var(--primary)]
-                  before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4">
+        <h1 class="text-4xl font-bold text-black/90 dark:text-white/90 mb-2 relative">
           {i18n(I18nKey.projects)}
         </h1>
         <p class="text-lg text-black/60 dark:text-white/60">
@@ -96,9 +92,7 @@ const projectHref = (project: (typeof projectsData)[number]) => {
       <!-- 特色项目 -->
       {featuredProjects.length > 0 && (
         <div class="mb-8">
-          <h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
-                    before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
-                    before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4">
+          <h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative">
             {i18n(I18nKey.projectsFeatured)}
           </h2>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -123,17 +117,15 @@ const projectHref = (project: (typeof projectsData)[number]) => {
                         {project.title}
                       </a>
                     </h3>
-                    <span class={`px-2 py-1 text-xs rounded-full ${
-                      project.status === 'completed' 
-                        ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
-                        : project.status === 'in-progress'
-                        ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400'
-                        : 'bg-gray-100 text-gray-700 dark:bg-gray-900/30 dark:text-gray-400'
-                    }`}>
-                      {i18n(project.status === 'completed' ? I18nKey.projectsCompleted : 
-                            project.status === 'in-progress' ? I18nKey.projectsInProgress : 
-                            I18nKey.projectsPlanned)}
-                    </span>
+                    {project.status !== 'completed' && (
+                      <span class={`px-2 py-1 text-xs rounded-full shrink-0 ml-2 ${
+                        project.status === 'in-progress'
+                          ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400'
+                          : 'bg-gray-100 text-gray-700 dark:bg-gray-900/30 dark:text-gray-400'
+                      }`}>
+                        {i18n(project.status === 'in-progress' ? I18nKey.projectsInProgress : I18nKey.projectsPlanned)}
+                      </span>
+                    )}
                   </div>
                   <p class="text-black/60 dark:text-white/60 mb-4 line-clamp-2">
                     {project.description}
@@ -200,9 +192,7 @@ const projectHref = (project: (typeof projectsData)[number]) => {
           
           return (
             <div>
-              <h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative
-                        before:w-1 before:h-6 before:rounded-md before:bg-[var(--primary)]
-                        before:absolute before:top-1/2 before:-translate-y-1/2 before:-left-4">
+              <h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4 relative">
                 {getCategoryText(category)}
                 <span class="text-lg font-normal text-black/60 dark:text-white/60 ml-2">
                   ({categoryProjects.length})
@@ -234,17 +224,15 @@ const projectHref = (project: (typeof projectsData)[number]) => {
                             project.title
                           )}
                         </h3>
-                        <span class={`px-2 py-1 text-xs rounded-full shrink-0 ml-2 ${
-                          project.status === 'completed' 
-                            ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400'
-                            : project.status === 'in-progress'
-                            ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400'
-                            : 'bg-gray-100 text-gray-700 dark:bg-gray-900/30 dark:text-gray-400'
-                        }`}>
-                          {i18n(project.status === 'completed' ? I18nKey.projectsCompleted : 
-                                project.status === 'in-progress' ? I18nKey.projectsInProgress : 
-                                I18nKey.projectsPlanned)}
-                        </span>
+                        {project.status !== 'completed' && (
+                          <span class={`px-2 py-1 text-xs rounded-full shrink-0 ml-2 ${
+                            project.status === 'in-progress'
+                              ? 'bg-yellow-100 text-yellow-700 dark:bg-yellow-900/30 dark:text-yellow-400'
+                              : 'bg-gray-100 text-gray-700 dark:bg-gray-900/30 dark:text-gray-400'
+                          }`}>
+                            {i18n(project.status === 'in-progress' ? I18nKey.projectsInProgress : I18nKey.projectsPlanned)}
+                          </span>
+                        )}
                       </div>
                       <p class="text-black/60 dark:text-white/60 mb-3 text-sm line-clamp-2">
                         {project.description}
@@ -305,19 +293,6 @@ const projectHref = (project: (typeof projectsData)[number]) => {
         })}
       </div>
 
-      <!-- 技术栈统计 -->
-      <div class="mt-12 pt-8 border-t border-black/10 dark:border-white/10">
-        <h2 class="text-2xl font-bold text-black/90 dark:text-white/90 mb-4">
-          {i18n(I18nKey.projectsTechStack)}
-        </h2>
-        <div class="flex flex-wrap gap-2">
-          {allTechStack.map((tech) => (
-            <span class="px-3 py-1 text-sm bg-gray-100 text-gray-700 dark:bg-gray-800 dark:text-gray-300 rounded-full">
-              {tech}
-            </span>
-          ))}
-        </div>
-      </div>
     </div>
   </div>
 </MainGridLayout>

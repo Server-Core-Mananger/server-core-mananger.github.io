@@ -48,10 +48,10 @@ const homeHref = url(`/wiki/${project}/`);
 
 const itemClass = (active: boolean) =>
 	[
-		"block rounded-lg border-l-2 px-2.5 py-1.5 text-sm transition leading-6",
+		"block rounded-lg px-2.5 py-1.5 text-sm transition leading-6",
 		active
-			? "border-[var(--primary)] text-[var(--primary)] font-medium bg-black/5 dark:bg-white/5"
-			: "border-transparent text-black/70 dark:text-white/70 hover:text-[var(--primary)] hover:bg-black/5 dark:hover:bg-white/5",
+			? "text-[var(--primary)] font-medium bg-black/5 dark:bg-white/5"
+			: "text-black/70 dark:text-white/70 hover:text-[var(--primary)] hover:bg-black/5 dark:hover:bg-white/5",
 	].join(" ");
 ---
 <MainGridLayout title={title} description={description} headings={headings}>

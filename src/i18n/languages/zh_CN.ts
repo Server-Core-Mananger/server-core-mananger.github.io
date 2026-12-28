@@ -119,7 +119,7 @@ export const zh_CN: Translation = {
 
 	// 技能展示页面
 	[Key.skills]: "技能展示",
-	[Key.skillsSubtitle]: "我的技术技能和专业知识",
+	[Key.skillsSubtitle]: "这个工具覆盖的技术面",
 	[Key.skillsFrontend]: "前端开发",
 	[Key.skillsBackend]: "后端开发",
 	[Key.skillsDatabase]: "数据库",
@@ -147,7 +147,7 @@ export const zh_CN: Translation = {
 
 	// 时间线页面
 	[Key.timeline]: "时间线",
-	[Key.timelineSubtitle]: "我的成长历程和重要里程碑",
+	[Key.timelineSubtitle]: "每个版本做了什么",
 	[Key.timelineEducation]: "教育经历",
 	[Key.timelineWork]: "工作经历",
 	[Key.timelineProject]: "项目经历",
